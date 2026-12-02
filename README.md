@@ -1,16 +1,25 @@
-# React + Vite
+# Nobre Embalagens
 
-This template provides a minimal setup to get React working in Vite with HMR and some Oxlint rules.
+Site da Nobre Embalagens: caixas para pizza em papel paraná e insumos para pizzaria, em Ibiúna/SP.
 
-Currently, two official plugins are available:
+Site no ar: https://nobre-embalagens.vercel.app
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+## Tecnologias
+- React + Vite
+- Tailwind CSS 4
+- Hospedagem na Vercel (deploy automático a cada `git push` na `main`)
 
-## React Compiler
+## Rodar no computador
+```bash
+npm install
+npm run dev
+```
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
-
-## Expanding the Oxlint configuration
-
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and Oxlint's TypeScript related rules in your project.
+## Onde mudar as coisas
+| O quê | Arquivo |
+|---|---|
+| Produtos, preços e fotos | `src/data/produtos.js` |
+| WhatsApp, e-mail, endereço, horário | `src/data/contato.js` |
+| Cores da marca | `src/index.css` (bloco `@theme`) |
+| Fotos dos produtos | `public/produtos/` (use `.webp`, até 800 px) |
+| Ícones do navegador e do app | `public/` (`favicon.*`, `apple-touch-icon.png`, `icon-*.png`) |

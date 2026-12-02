@@ -1,6 +1,52 @@
 @import "tailwindcss";
 
+/* Cores da marca (tiradas da logo) */
+@theme {
+  --color-marinho-50: #f2f5f9;
+  --color-marinho-100: #e1e8f0;
+  --color-marinho-300: #9fb1c7;
+  --color-marinho-700: #2b4566;
+  --color-marinho-800: #223853;
+  --color-marinho-900: #1c3049;
+  --color-marinho-950: #111e2f;
+
+  --color-dourado-300: #e2cb9d;
+  --color-dourado-400: #d4b47a;
+  --color-dourado-500: #bc9c62;
+  --color-dourado-600: #a0814a;
+
+  --color-whatsapp: #1fa855;
+  --color-whatsapp-escuro: #188a45;
+}
+
 html {
   scroll-behavior: smooth;
   scroll-padding-top: 5rem;
+  -webkit-text-size-adjust: 100%;
+  -webkit-tap-highlight-color: transparent;
+}
+
+body {
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+/* Contorno visível só para quem navega pelo teclado */
+:focus-visible {
+  outline: 3px solid var(--color-dourado-500);
+  outline-offset: 2px;
+  border-radius: 6px;
+}
+
+/* Respeita quem desativou animações no sistema */
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
 }

@@ -1,75 +1,57 @@
-import { linkWhatsapp } from '../data/contato'
+import { EMAIL, ENDERECO, HORARIO, LINK_MAPA, WHATSAPP_TEXTO, linkWhatsapp } from '../data/contato'
+import { IconeChat, IconeEmail, IconeLocal, IconeRelogio, IconeTelefone } from './Icones'
 
 const contatos = [
-  {
-    icone: '📱',
-    titulo: 'WhatsApp',
-    texto: '(15) 99689-0091',
-    link: linkWhatsapp(),
-  },
-  {
-    icone: '✉️',
-    titulo: 'E-mail',
-    texto: 'nobreembalagens@gmail.com',
-    link: 'mailto:nobreembalagens@gmail.com',
-  },
-  {
-    icone: '📍',
-    titulo: 'Endereço',
-    texto: 'Av São Sebastião, 490 - Ibiúna/SP',
-    link: 'https://share.google/tYOnorFWEugUROZZ0',
-  },
-  {
-    icone: '🕒',
-    titulo: 'Horário',
-    texto: 'Seg a Sex, 8h às 16h',
-    link: null,
-  },
+  { Icone: IconeTelefone, titulo: 'WhatsApp', texto: WHATSAPP_TEXTO, link: linkWhatsapp() },
+  { Icone: IconeEmail, titulo: 'E-mail', texto: EMAIL, link: `mailto:${EMAIL}` },
+  { Icone: IconeLocal, titulo: 'Endereço', texto: ENDERECO, link: LINK_MAPA },
+  { Icone: IconeRelogio, titulo: 'Horário', texto: HORARIO, link: null },
 ]
 
 function Contact() {
   return (
-    <section id="contato" className="bg-slate-900 px-4 py-16 text-white sm:px-6 sm:py-24">
+    <section id="contato" className="bg-marinho-950 px-4 py-16 text-white sm:px-6 sm:py-24">
       <div className="mx-auto max-w-5xl text-center">
-        <h2 className="text-3xl font-bold sm:text-4xl">Entre em contato</h2>
-        <p className="mx-auto mt-4 max-w-xl text-slate-300">
-          Fale com a gente para pedir orçamento, tirar dúvidas ou conhecer melhor nossos produtos.
+        <p className="text-sm font-bold tracking-widest text-dourado-400 uppercase">Fale com a gente</p>
+        <h2 className="mt-2 text-3xl font-extrabold sm:text-4xl">Entre em contato</h2>
+        <p className="mx-auto mt-4 max-w-xl text-marinho-100/80">
+          Peça seu orçamento, tire dúvidas ou venha conhecer nossos produtos.
         </p>
 
-        <div className="mt-10 grid gap-4 sm:mt-12 sm:grid-cols-2 sm:gap-6 lg:grid-cols-4">
-          {contatos.map((item) => {
+        <div className="mt-10 grid gap-4 sm:mt-12 sm:grid-cols-2 sm:gap-5 lg:grid-cols-4">
+          {contatos.map(({ Icone, titulo, texto, link }) => {
             const conteudo = (
               <>
-                <span className="text-3xl sm:text-4xl" aria-hidden="true">
-                  {item.icone}
+                <span className="flex h-12 w-12 shrink-0 items-center justify-center rounded-full bg-dourado-500/15 text-dourado-400">
+                  <Icone />
                 </span>
                 <div className="min-w-0 sm:mt-4">
-                  <h3 className="text-lg font-semibold">{item.titulo}</h3>
-                  <p className="mt-1 break-words text-sm text-slate-300">{item.texto}</p>
+                  <h3 className="font-semibold">{titulo}</h3>
+                  <p className="mt-0.5 break-words text-sm text-marinho-100/80">{texto}</p>
                 </div>
               </>
             )
 
             // No celular o card fica na horizontal (ícone ao lado do texto)
             const classes =
-              'flex items-center gap-4 rounded-xl bg-slate-800 p-5 text-left transition sm:flex-col sm:gap-0 sm:p-6 sm:text-center'
+              'flex items-center gap-4 rounded-2xl border border-white/5 bg-marinho-900 p-5 text-left transition sm:flex-col sm:gap-0 sm:p-6 sm:text-center'
 
-            if (!item.link) {
+            if (!link) {
               return (
-                <div key={item.titulo} className={classes}>
+                <div key={titulo} className={classes}>
                   {conteudo}
                 </div>
               )
             }
 
-            const externo = item.link.startsWith('http')
+            const externo = link.startsWith('http')
 
             return (
               <a
-                key={item.titulo}
-                href={item.link}
-                {...(externo && { target: '_blank', rel: 'noreferrer' })}
-                className={`${classes} hover:bg-slate-700`}
+                key={titulo}
+                href={link}
+                {...(externo && { target: '_blank', rel: 'noopener noreferrer' })}
+                className={`${classes} hover:border-dourado-500/40 hover:bg-marinho-800`}
               >
                 {conteudo}
               </a>
@@ -77,21 +59,23 @@ function Contact() {
           })}
         </div>
 
-        <div className="mt-10 flex flex-col gap-3 sm:mt-12 sm:flex-row sm:justify-center sm:gap-4">
+        <div className="mx-auto mt-10 flex max-w-sm flex-col gap-3 sm:mt-12 sm:max-w-none sm:flex-row sm:justify-center sm:gap-4">
           <a
             href={linkWhatsapp()}
             target="_blank"
-            rel="noreferrer"
-            className="rounded-lg bg-indigo-500 px-6 py-3 text-center font-semibold transition hover:bg-indigo-400"
+            rel="noopener noreferrer"
+            className="inline-flex items-center justify-center gap-2 rounded-lg bg-whatsapp px-6 py-3.5 font-bold text-white transition hover:bg-whatsapp-escuro"
           >
+            <IconeChat />
             Chamar no WhatsApp
           </a>
           <a
-            href="https://share.google/tYOnorFWEugUROZZ0"
+            href={LINK_MAPA}
             target="_blank"
-            rel="noreferrer"
-            className="rounded-lg border border-slate-500 px-6 py-3 text-center font-semibold transition hover:bg-slate-800"
+            rel="noopener noreferrer"
+            className="inline-flex items-center justify-center gap-2 rounded-lg border border-white/25 px-6 py-3.5 font-semibold transition hover:bg-white/10"
           >
+            <IconeLocal className="h-5 w-5" />
             Ver localização
           </a>
         </div>

@@ -2,17 +2,19 @@
 <html lang="pt-BR">
   <head>
     <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Nobre Embalagens | Caixas de papel e insumos para pizza</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+    <title>Nobre Embalagens | Caixas para pizza e insumos em Ibiúna/SP</title>
     <meta
       name="description"
-      content="Caixas de papel e insumos para pizzaria, com medidas e valores. Peça seu orçamento pelo WhatsApp. Nobre Embalagens, em Ibiúna/SP."
+      content="Caixas de pizza em papel paraná (redonda, oitavada e quadrada) e insumos para pizzaria, com medidas e preços. Fábrica em Ibiúna/SP desde 2017. Peça orçamento pelo WhatsApp."
     />
+    <link rel="canonical" href="https://nobre-embalagens.vercel.app/" />
     <meta name="theme-color" content="#000000" />
 
-    <!-- Ícones -->
-    <link rel="icon" type="image/png" sizes="512x512" href="/favicon.png?v=3" />
-    <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png?v=3" />
+    <!-- Ícones (navegador, iPhone e Android) -->
+    <link rel="icon" href="/favicon.ico?v=4" sizes="48x48" />
+    <link rel="icon" type="image/png" sizes="96x96" href="/favicon.png?v=4" />
+    <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png?v=4" />
     <link rel="manifest" href="/manifest.webmanifest" />
 
     <!-- iPhone: abrir como aplicativo (tela cheia, sem barra do Safari) -->
@@ -20,8 +22,56 @@
     <meta name="mobile-web-app-capable" content="yes" />
     <meta name="apple-mobile-web-app-title" content="Nobre" />
     <meta name="apple-mobile-web-app-status-bar-style" content="black" />
+
+    <!-- Prévia quando o link é compartilhado no WhatsApp, Facebook etc. -->
+    <meta property="og:type" content="website" />
+    <meta property="og:locale" content="pt_BR" />
+    <meta property="og:site_name" content="Nobre Embalagens" />
+    <meta property="og:title" content="Nobre Embalagens | Caixas para pizza e insumos" />
+    <meta
+      property="og:description"
+      content="Caixas de pizza em papel paraná e insumos para pizzaria. Fábrica em Ibiúna/SP. Peça orçamento pelo WhatsApp."
+    />
+    <meta property="og:url" content="https://nobre-embalagens.vercel.app/" />
+    <meta property="og:image" content="https://nobre-embalagens.vercel.app/og-image.jpg" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta name="twitter:card" content="summary_large_image" />
+
+    <!-- Dados da empresa para o Google (aparece melhor nas buscas e no Maps) -->
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "LocalBusiness",
+        "name": "Nobre Embalagens",
+        "description": "Fábrica de caixas para pizza em papel paraná e insumos para pizzaria.",
+        "url": "https://nobre-embalagens.vercel.app/",
+        "logo": "https://nobre-embalagens.vercel.app/icon-512.png",
+        "image": "https://nobre-embalagens.vercel.app/og-image.jpg",
+        "telephone": "+55-15-99689-0091",
+        "email": "nobreembalagens@gmail.com",
+        "foundingDate": "2017",
+        "address": {
+          "@type": "PostalAddress",
+          "streetAddress": "Av. São Sebastião, 490",
+          "addressLocality": "Ibiúna",
+          "addressRegion": "SP",
+          "addressCountry": "BR"
+        },
+        "openingHoursSpecification": {
+          "@type": "OpeningHoursSpecification",
+          "dayOfWeek": ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday"],
+          "opens": "08:00",
+          "closes": "16:00"
+        }
+      }
+    </script>
   </head>
   <body>
+    <noscript>
+      Ative o JavaScript para ver o site da Nobre Embalagens, ou fale com a gente pelo WhatsApp
+      (15) 99689-0091.
+    </noscript>
     <div id="root"></div>
     <script type="module" src="/src/main.jsx"></script>
   </body>

@@ -3,7 +3,7 @@ export const produtos = [
     id: 1,
     categoria: 'caixas',
     nome: 'Caixa Redonda',
-    imagens: ['/produtos/redonda1.jpg', '/produtos/redonda2.jpg'],
+    imagens: ['/produtos/redonda1.webp', '/produtos/redonda2.webp'],
     descricao: 'Caixa redonda de ótima qualidade, papel paraná, dura e resistente.',
     tecnicas: [
       { label: 'Medidas', valor: '35 x 35 x 4 cm' },
@@ -17,7 +17,7 @@ export const produtos = [
     id: 2,
     categoria: 'caixas',
     nome: 'Caixa Oitavada Nº30',
-    imagens: ['/produtos/CaixaO30.png', '/produtos/CaixaO301.png'],
+    imagens: ['/produtos/CaixaO30.webp', '/produtos/CaixaO301.webp'],
     descricao: 'Caixa oitavada de ótima qualidade, papel paraná, dura e resistente.',
     tecnicas: [
       { label: 'Medidas', valor: '30 x 30 x 4 cm' },
@@ -31,7 +31,7 @@ export const produtos = [
     id: 3,
     categoria: 'caixas',
     nome: 'Caixa Oitavada Nº25',
-    imagens: ['/produtos/CaixaO25.png', '/produtos/CaixaO251.png'],
+    imagens: ['/produtos/CaixaO25.webp', '/produtos/CaixaO251.webp'],
     descricao: 'Caixa oitavada pequena de ótima qualidade, papel paraná, dura e resistente.',
     tecnicas: [
       { label: 'Medidas', valor: '25 x 25 x 4 cm' },
@@ -45,7 +45,7 @@ export const produtos = [
     id: 4,
     categoria: 'caixas',
     nome: 'Caixa Quadrada T1',
-    imagens: ['/produtos/CaixaQAB.png', '/produtos/CaixaQAB1.png' ],
+    imagens: ['/produtos/CaixaQAB.webp', '/produtos/CaixaQAB1.webp'],
     descricao: 'Caixa quadrada T1 de ótima qualidade, papel paraná, dura e resistente.',
     tecnicas: [
       { label: 'Medidas', valor: '18 x 18 x 7 cm' },
@@ -59,7 +59,7 @@ export const produtos = [
     id: 5,
     categoria: 'caixas',
     nome: 'Caixa Quadrada T2',
-    imagens: ['/produtos/CaixaCBA.png', '/produtos/CaixaCBA1.png' ],
+    imagens: ['/produtos/CaixaCBA.webp', '/produtos/CaixaCBA1.webp'],
     descricao: 'Caixa quadrada T2 de ótima qualidade, papel paraná, dura e resistente.',
     tecnicas: [
       { label: 'Medidas', valor: '20 x 20 x 5 cm' },
@@ -73,7 +73,7 @@ export const produtos = [
     id: 6,
     categoria: 'insumos',
     nome: 'Suporte para Pizza',
-   imagens: ['/produtos/SuporteP.png', '/produtos/SuporteP1.png'],
+    imagens: ['/produtos/SuporteP.webp', '/produtos/SuporteP1.webp'],
     descricao: 'Suporte para pizza, pronto para uso.',
     tecnicas: [
       { label: 'Quantidade', valor: '500 unidades' },
@@ -81,13 +81,13 @@ export const produtos = [
       { label: 'Cor', valor: 'Branca' },
     ],
     preco: 40.00,
-    unidade: 'unidade',
+    unidade: '500 unidades',
   },
   {
     id: 7,
     categoria: 'insumos',
     nome: 'Envelope para Pizza',
-    imagens: ['/produtos/EnvelopeP.png', '/produtos/EnvelopeP1.png'],
+    imagens: ['/produtos/EnvelopeP.webp', '/produtos/EnvelopeP1.webp'],
     descricao: 'Envelope para pizza, pronto para uso.',
     tecnicas: [
       { label: 'Quantidade', valor: '250 unidades' },
@@ -95,6 +95,6 @@ export const produtos = [
       { label: 'Cor', valor: 'Kraft' },
     ],
     preco: 65.00,
-    unidade: 'unidade',
+    unidade: '250 unidades',
   },
 ]
