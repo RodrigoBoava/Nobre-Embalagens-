@@ -3,7 +3,7 @@ export const produtos = [
     id: 1,
     categoria: 'caixas',
     nome: 'Caixa Redonda',
-    imagens: ['/redonda1.jpg', '/redonda2.jpg'],
+    imagens: ['/produtos/redonda1.jpg', '/produtos/redonda2.jpg'],
     descricao: 'Caixa redonda de ótima qualidade, papel paraná, dura e resistente.',
     tecnicas: [
       { label: 'Medidas', valor: '35 x 35 x 4 cm' },
@@ -17,7 +17,7 @@ export const produtos = [
     id: 2,
     categoria: 'caixas',
     nome: 'Caixa Oitavada Nº30',
-    imagens: ['/CaixaO30.png', '/CaixaO301.png'],
+    imagens: ['/produtos/CaixaO30.png', '/produtos/CaixaO301.png'],
     descricao: 'Caixa oitavada de ótima qualidade, papel paraná, dura e resistente.',
     tecnicas: [
       { label: 'Medidas', valor: '30 x 30 x 4 cm' },
@@ -31,7 +31,7 @@ export const produtos = [
     id: 3,
     categoria: 'caixas',
     nome: 'Caixa Oitavada Nº25',
-    imagens: ['/CaixaO25.png', '/CaixaO251.png'],
+    imagens: ['/produtos/CaixaO25.png', '/produtos/CaixaO251.png'],
     descricao: 'Caixa oitavada pequena de ótima qualidade, papel paraná, dura e resistente.',
     tecnicas: [
       { label: 'Medidas', valor: '25 x 25 x 4 cm' },
@@ -45,7 +45,7 @@ export const produtos = [
     id: 4,
     categoria: 'caixas',
     nome: 'Caixa Quadrada T1',
-    imagens: ['/CaixaQAB.png', '/CaixaQAB1.png' ],
+    imagens: ['/produtos/CaixaQAB.png', '/produtos/CaixaQAB1.png' ],
     descricao: 'Caixa quadrada T1 de ótima qualidade, papel paraná, dura e resistente.',
     tecnicas: [
       { label: 'Medidas', valor: '18 x 18 x 7 cm' },
@@ -59,7 +59,7 @@ export const produtos = [
     id: 5,
     categoria: 'caixas',
     nome: 'Caixa Quadrada T2',
-    imagens: ['/CaixaCBA.png', '/CaixaCBA1.png' ],
+    imagens: ['/produtos/CaixaCBA.png', '/produtos/CaixaCBA1.png' ],
     descricao: 'Caixa quadrada T2 de ótima qualidade, papel paraná, dura e resistente.',
     tecnicas: [
       { label: 'Medidas', valor: '20 x 20 x 5 cm' },
@@ -73,7 +73,7 @@ export const produtos = [
     id: 6,
     categoria: 'insumos',
     nome: 'Suporte para Pizza',
-   imagens: ['/SuporteP.png', '/SuporteP1.png'],
+   imagens: ['/produtos/SuporteP.png', '/produtos/SuporteP1.png'],
     descricao: 'Suporte para pizza, pronto para uso.',
     tecnicas: [
       { label: 'Quantidade', valor: '500 unidades' },
@@ -87,7 +87,7 @@ export const produtos = [
     id: 7,
     categoria: 'insumos',
     nome: 'Envelope para Pizza',
-    imagens: ['/EnvelopeP.png', '/EnvelopeP1.png'],
+    imagens: ['/produtos/EnvelopeP.png', '/produtos/EnvelopeP1.png'],
     descricao: 'Envelope para pizza, pronto para uso.',
     tecnicas: [
       { label: 'Quantidade', valor: '250 unidades' },
