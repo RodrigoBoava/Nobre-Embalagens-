@@ -1,9 +1,13 @@
+import { useState } from 'react'
 import { linkWhatsapp } from '../data/contato'
 import { produtos } from '../data/produtos'
+import DetalheProduto from './DetalheProduto'
 import { IconeChat } from './Icones'
 import ProdutoCard from './ProdutoCard'
 
-function Produtos({ quantidades, aoMudar }) {
+function Produtos({ quantidades, aoDefinir }) {
+  const [ampliado, setAmpliado] = useState(null)
+
   return (
     <section id="produtos" className="px-4 py-14 sm:px-6 sm:py-24">
       <div className="mx-auto max-w-2xl text-center">
@@ -16,7 +20,12 @@ function Produtos({ quantidades, aoMudar }) {
       <ul className="mx-auto mt-8 grid max-w-6xl gap-3 sm:mt-12 sm:grid-cols-2 sm:gap-5 lg:grid-cols-4">
         {produtos.map((produto) => (
           <li key={produto.id} className="flex">
-            <ProdutoCard produto={produto} quantidade={quantidades[produto.id] ?? 0} aoMudar={aoMudar} />
+            <ProdutoCard
+              produto={produto}
+              quantidade={quantidades[produto.id] ?? 0}
+              aoDefinir={aoDefinir}
+              aoAmpliar={() => setAmpliado(produto)}
+            />
           </li>
         ))}
 
@@ -36,6 +45,13 @@ function Produtos({ quantidades, aoMudar }) {
           </a>
         </li>
       </ul>
+
+      <DetalheProduto
+        produto={ampliado}
+        aoFechar={() => setAmpliado(null)}
+        quantidade={quantidades[ampliado?.id] ?? 0}
+        aoDefinir={aoDefinir}
+      />
     </section>
   )
 }

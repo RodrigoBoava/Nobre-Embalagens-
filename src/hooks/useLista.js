@@ -2,7 +2,7 @@ import { useEffect, useState } from 'react'
 import { produtos } from '../data/produtos'
 
 const CHAVE = 'nobre-lista'
-export const MAXIMO = 999
+const MAXIMO = 999
 
 // Lê a lista salva no aparelho, ignorando produtos que saíram do catálogo
 function lerSalva() {
@@ -39,11 +39,12 @@ export function useLista() {
     }
   }, [quantidades, carregada])
 
-  const mudar = (id, diferenca) =>
+  // Zero ou menos tira o produto da lista
+  const definir = (id, quantidade) =>
     setQuantidades((atual) => {
-      const nova = Math.min((atual[id] ?? 0) + diferenca, MAXIMO)
-      const { [id]: _, ...resto } = atual
-      return nova > 0 ? { ...resto, [id]: nova } : resto
+      const nova = { ...atual, [id]: Math.min(quantidade, MAXIMO) }
+      if (quantidade <= 0) delete nova[id]
+      return nova
     })
 
   const itens = produtos
@@ -53,7 +54,7 @@ export function useLista() {
   return {
     quantidades,
     itens,
-    mudar,
+    definir,
     limpar: () => setQuantidades({}),
     totalPacotes: itens.reduce((soma, i) => soma + i.quantidade, 0),
     totalPreco: itens.reduce((soma, i) => soma + i.quantidade * i.produto.preco, 0),

@@ -17,6 +17,11 @@ pagina = trocar(pagina, '<!--app-->', html())
 const json = JSON.stringify(dadosDosProdutos(SITE)).replaceAll('<', '\\u003c')
 pagina = trocar(pagina, '<!--produtos-json-->', `<script type="application/ld+json">${json}</script>`)
 
+// CSS direto na página: é pequeno e poupa uma ida ao servidor antes de aparecer algo na tela
+pagina = pagina.replace(/<link rel="stylesheet"[^>]*href="([^"]+\.css)"[^>]*>/, (_, css) =>
+  `<style>${readFileSync(new URL(`dist${css}`, raiz), 'utf8')}</style>`,
+)
+
 writeFileSync(arquivo, pagina)
 rmSync(new URL('dist-ssr/', raiz), { recursive: true })
 console.log('✓ conteúdo gravado no dist/index.html')

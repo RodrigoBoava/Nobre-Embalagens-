@@ -1,50 +1,33 @@
-import { useState } from 'react'
 import { formatarPreco, fotoResponsiva } from '../data/formato'
-import Quantidade from './Quantidade'
+import BotaoAdicionar from './BotaoAdicionar'
 
 // No celular o card fica deitado (foto ao lado do texto) para caber mais produtos na tela;
 // a partir de 640 px ele fica em pé.
-function ProdutoCard({ produto, quantidade, aoMudar }) {
-  const [fotoAtual, setFotoAtual] = useState(0)
-  const fotos = produto.imagens
-  const temVariasFotos = fotos.length > 1
-  const proxima = (fotoAtual + 1) % fotos.length
-
+function ProdutoCard({ produto, quantidade, aoDefinir, aoAmpliar }) {
   return (
     <article
       className={`flex w-full overflow-hidden rounded-2xl border bg-white shadow-sm transition sm:flex-col sm:hover:shadow-lg ${
         quantidade ? 'border-dourado-500' : 'border-marinho-100'
       }`}
     >
-      {/* A foto inteira é o botão: tocar mostra a próxima */}
+      {/* A foto inteira é o botão: abre as fotos grandes */}
       <button
         type="button"
-        onClick={() => setFotoAtual(proxima)}
-        disabled={!temVariasFotos}
-        aria-label={`${produto.nome}, foto ${fotoAtual + 1}/${fotos.length}${temVariasFotos ? ': ver a próxima' : ''}`}
+        onClick={aoAmpliar}
+        aria-label={`Ver fotos: ${produto.nome}`}
         className="relative w-[38%] shrink-0 bg-white sm:aspect-4/3 sm:w-full"
       >
-        {fotos.map((foto, i) => (
-          <img
-            key={foto}
-            {...fotoResponsiva(foto)}
-            sizes="(min-width: 1024px) 260px, (min-width: 640px) 45vw, 38vw"
-            alt={i === fotoAtual ? produto.nome : ''}
-            loading="lazy"
-            decoding="async"
-            className={`absolute inset-0 h-full w-full object-contain p-2 transition-opacity duration-300 sm:p-4 ${
-              i === fotoAtual ? 'opacity-100' : 'opacity-0'
-            }`}
-          />
-        ))}
-        {temVariasFotos && (
-          <span
-            aria-hidden="true"
-            className="absolute bottom-2 left-2 rounded-full bg-marinho-950/75 px-2 py-0.5 text-xs font-semibold text-white"
-          >
-            {fotoAtual + 1}/{fotos.length}
-          </span>
-        )}
+        <img
+          {...fotoResponsiva(produto.imagens[0])}
+          sizes="(min-width: 1024px) 260px, (min-width: 640px) 45vw, 38vw"
+          alt=""
+          loading="lazy"
+          decoding="async"
+          className="absolute inset-0 h-full w-full object-contain p-2 pb-9 sm:p-4"
+        />
+        <span className="absolute bottom-2 left-2 rounded-full bg-marinho-950/80 px-2.5 py-1 text-xs font-semibold text-white">
+          Ver fotos
+        </span>
       </button>
 
       <div className="flex min-w-0 flex-1 flex-col p-4 sm:border-t sm:border-marinho-50 sm:p-5">
@@ -68,18 +51,7 @@ function ProdutoCard({ produto, quantidade, aoMudar }) {
         </p>
 
         <div className="mt-3">
-          {quantidade ? (
-            <Quantidade nome={produto.nome} valor={quantidade} aoMudar={(d) => aoMudar(produto.id, d)} />
-          ) : (
-            <button
-              type="button"
-              onClick={() => aoMudar(produto.id, 1)}
-              aria-label={`Adicionar ${produto.nome} ao orçamento`}
-              className="min-h-[46px] w-full rounded-lg bg-marinho-900 px-3 text-sm font-semibold text-white transition hover:bg-marinho-700"
-            >
-              Adicionar
-            </button>
-          )}
+          <BotaoAdicionar produto={produto} quantidade={quantidade} aoDefinir={aoDefinir} />
         </div>
       </div>
     </article>

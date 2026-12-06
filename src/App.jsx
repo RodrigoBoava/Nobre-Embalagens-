@@ -25,7 +25,7 @@ function App() {
       <Header />
       <main>
         <Hero />
-        <Produtos quantidades={lista.quantidades} aoMudar={lista.mudar} />
+        <Produtos quantidades={lista.quantidades} aoDefinir={lista.definir} />
         <ComoPedir />
         <Contact />
       </main>

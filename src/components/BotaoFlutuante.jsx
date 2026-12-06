@@ -41,9 +41,7 @@ function BotaoFlutuante({ totalPacotes, totalPreco, aoAbrirLista }) {
         style={{ ...posicao, left: 'calc(1rem + env(safe-area-inset-left))' }}
         className="fixed z-40 flex min-h-14 items-center justify-between gap-4 rounded-xl bg-whatsapp px-5 font-bold text-white shadow-xl shadow-black/25 transition hover:bg-whatsapp-escuro sm:ml-auto sm:w-80"
       >
-        <span>
-          Ver orçamento ({totalPacotes} {totalPacotes === 1 ? 'pacote' : 'pacotes'})
-        </span>
+        <span className="whitespace-nowrap">Ver orçamento</span>
         <span className="tabular-nums">{formatarPreco(totalPreco)}</span>
       </button>
     )
