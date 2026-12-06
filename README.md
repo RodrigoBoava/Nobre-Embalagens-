@@ -21,5 +21,10 @@ npm run dev
 | Produtos, preços e fotos | `src/data/produtos.js` |
 | WhatsApp, e-mail, endereço, horário | `src/data/contato.js` |
 | Cores da marca | `src/index.css` (bloco `@theme`) |
-| Fotos dos produtos | `public/produtos/` (use `.webp`, até 800 px) |
+| Fotos dos produtos | `public/produtos/` (cada foto em duas versões: `nome.webp` com 800 px e `nome-400.webp` com 400 px) |
 | Ícones do navegador e do app | `public/` (`favicon.*`, `apple-touch-icon.png`, `icon-*.png`) |
+| Fotos em alta, fora do site | `originais/` |
+
+## Como o build funciona
+`npm run build` gera o site e depois o `scripts/prerender.js` grava o conteúdo pronto dentro do `index.html`.
+Assim o Google lê produtos e preços sem depender do JavaScript. Os dados de produto para o Google saem de `src/data/produtos.js`.

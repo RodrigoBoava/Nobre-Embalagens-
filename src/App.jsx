@@ -1,11 +1,18 @@
+import { useState } from 'react'
 import Header from './components/Header'
 import Hero from './components/Hero'
 import Produtos from './components/Produtos'
 import Contact from './components/Contact'
 import Footer from './components/Footer'
-import BotaoWhatsapp from './components/BotaoWhatsapp'
+import BotaoFlutuante from './components/BotaoFlutuante'
+import ListaOrcamento from './components/ListaOrcamento'
+import ComoPedir from './components/ComoPedir'
+import { useLista } from './hooks/useLista'
 
 function App() {
+  const lista = useLista()
+  const [listaAberta, setListaAberta] = useState(false)
+
   return (
     <div className="min-h-screen bg-marinho-50/60 text-slate-800">
       {/* Atalho para quem navega por teclado/leitor de tela */}
@@ -18,11 +25,17 @@ function App() {
       <Header />
       <main>
         <Hero />
-        <Produtos />
+        <Produtos quantidades={lista.quantidades} aoMudar={lista.mudar} />
+        <ComoPedir />
         <Contact />
       </main>
       <Footer />
-      <BotaoWhatsapp />
+      <BotaoFlutuante
+        totalPacotes={lista.totalPacotes}
+        totalPreco={lista.totalPreco}
+        aoAbrirLista={() => setListaAberta(true)}
+      />
+      <ListaOrcamento aberta={listaAberta} aoFechar={() => setListaAberta(false)} lista={lista} />
     </div>
   )
 }

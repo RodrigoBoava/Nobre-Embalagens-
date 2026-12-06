@@ -53,8 +53,8 @@ function Header() {
           <img
             src={logo}
             alt="Nobre Embalagens"
-            width="480"
-            height="324"
+            width="240"
+            height="162"
             fetchPriority="high"
             className="h-12 w-auto sm:h-14"
           />
@@ -64,7 +64,7 @@ function Header() {
         <ul className="hidden items-center gap-8 font-semibold text-marinho-900 lg:flex">
           {links.map((link) => (
             <li key={link.href}>
-              <a href={link.href} className="transition hover:text-dourado-600">
+              <a href={link.href} className="inline-flex min-h-11 items-center transition hover:text-dourado-600">
                 {link.texto}
               </a>
             </li>
@@ -77,7 +77,7 @@ function Header() {
               className="inline-flex items-center gap-2 rounded-lg bg-marinho-900 px-5 py-2.5 text-white transition hover:bg-marinho-700"
             >
               <IconeChat className="h-4 w-4" />
-              Pedir orçamento
+              Falar no WhatsApp
             </a>
           </li>
         </ul>
@@ -133,7 +133,7 @@ function Header() {
               className="flex items-center justify-center gap-2 rounded-lg bg-marinho-900 px-5 py-3 font-semibold text-white"
             >
               <IconeChat className="h-5 w-5" />
-              Pedir orçamento
+              Falar no WhatsApp
             </a>
           </div>
         </div>

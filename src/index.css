@@ -13,15 +13,15 @@
   --color-dourado-300: #e2cb9d;
   --color-dourado-400: #d4b47a;
   --color-dourado-500: #bc9c62;
-  --color-dourado-600: #a0814a;
+  --color-dourado-600: #7d6231;
 
-  --color-whatsapp: #1fa855;
-  --color-whatsapp-escuro: #188a45;
+  --color-whatsapp: #15803d;
+  --color-whatsapp-escuro: #116a32;
 }
 
 html {
   scroll-behavior: smooth;
-  scroll-padding-top: 5rem;
+  scroll-padding-top: 4rem; /* altura do cabeçalho fixo */
   -webkit-text-size-adjust: 100%;
   -webkit-tap-highlight-color: transparent;
 }

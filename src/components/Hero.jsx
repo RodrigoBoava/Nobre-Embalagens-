@@ -1,5 +1,6 @@
 import { useEffect, useState } from 'react'
 import { linkWhatsapp } from '../data/contato'
+import { fotoResponsiva } from '../data/formato'
 import { produtos } from '../data/produtos'
 import { IconeChat, IconeCheck } from './Icones'
 
@@ -8,7 +9,7 @@ const destaques = ['Papel paraná duro e resistente', 'Fábrica própria em Ibi�
 // Uma foto de cada produto, puxada de produtos.js.
 // Usa a 2ª foto quando existir (normalmente é a que mostra as medidas/uso).
 const slides = produtos.map((p) => ({
-  foto: p.imagens?.[1] ?? p.imagens?.[0] ?? p.imagem,
+  foto: p.imagens[1] ?? p.imagens[0],
   nome: p.nome,
 }))
 
@@ -17,6 +18,13 @@ const TEMPO_POR_FOTO = 4000 // milissegundos
 function Hero() {
   const [atual, setAtual] = useState(0)
   const [pausado, setPausado] = useState(false)
+  // Baixa uma foto por vez: a 1ª com a página e cada próxima um pouco antes de aparecer
+  const [baixadas, setBaixadas] = useState(1)
+
+  useEffect(() => {
+    const timer = setTimeout(() => setBaixadas((n) => Math.max(n, atual + 2)), 2000)
+    return () => clearTimeout(timer)
+  }, [atual])
 
   // Troca de foto automática (para quando o mouse está em cima
   // ou quando a pessoa desativou animações no sistema)
@@ -43,41 +51,40 @@ function Hero() {
         className="pointer-events-none absolute -bottom-40 left-[-10%] h-[24rem] w-[24rem] rounded-full bg-marinho-700/40 blur-3xl"
       />
 
-      <div className="relative mx-auto grid w-full max-w-6xl items-center gap-10 px-5 py-12 sm:px-6 sm:py-16 lg:grid-cols-2 lg:gap-12 lg:py-10">
+      <div className="relative mx-auto grid w-full max-w-6xl items-center gap-6 px-5 py-6 sm:gap-10 sm:px-6 sm:py-16 lg:grid-cols-2 lg:gap-12 lg:py-10">
         <div className="text-center lg:text-left">
-          <p className="inline-block rounded-full border border-dourado-500/40 bg-dourado-500/10 px-4 py-1 text-sm font-semibold text-dourado-300">
+          <p className="hidden rounded-full border border-dourado-500/40 bg-dourado-500/10 px-4 py-1 text-sm font-semibold text-dourado-300 sm:inline-block">
             Desde 2017 · Ibiúna/SP
           </p>
 
-          <h1 className="mt-5 text-3xl font-extrabold leading-tight tracking-tight sm:text-5xl lg:text-[3.4rem]">
+          <h1 className="sm:mt-5 text-3xl font-extrabold leading-tight tracking-tight sm:text-5xl lg:text-[3.4rem]">
             Caixas para pizza com{' '}
             <span className="text-dourado-400">qualidade de fábrica</span>
           </h1>
 
-          <p className="mx-auto mt-5 max-w-xl text-base text-marinho-100/80 sm:text-lg lg:mx-0">
-            Caixas de papel paraná e insumos para pizzaria, com medidas e preços na página. Escolha o
-            produto e peça seu orçamento direto pelo WhatsApp.
+          <p className="mx-auto mt-3 max-w-xl text-base text-marinho-100/90 sm:mt-5 sm:text-lg lg:mx-0">
+            Escolha os produtos, veja o total na hora e peça o orçamento pelo WhatsApp, direto com a fábrica.
           </p>
 
-          <div className="mx-auto mt-8 flex w-full max-w-sm flex-col gap-3 sm:max-w-none sm:flex-row sm:justify-center lg:justify-start">
+          <div className="mx-auto mt-5 flex w-full max-w-sm sm:mt-8 flex-col gap-3 sm:max-w-none sm:flex-row sm:justify-center lg:justify-start">
+            <a
+              href="#produtos"
+              className="inline-flex items-center justify-center rounded-lg bg-dourado-500 px-6 py-3.5 font-bold text-marinho-950 shadow-lg shadow-dourado-500/20 transition hover:bg-dourado-400"
+            >
+              Ver produtos e preços
+            </a>
             <a
               href={linkWhatsapp()}
               target="_blank"
               rel="noopener noreferrer"
-              className="inline-flex items-center justify-center gap-2 rounded-lg bg-dourado-500 px-6 py-3.5 font-bold text-marinho-950 shadow-lg shadow-dourado-500/20 transition hover:bg-dourado-400"
+              className="inline-flex items-center justify-center gap-2 rounded-lg border border-white/25 px-6 py-3.5 font-semibold transition hover:bg-white/10"
             >
               <IconeChat />
-              Pedir orçamento
-            </a>
-            <a
-              href="#produtos"
-              className="rounded-lg border border-white/25 px-6 py-3.5 text-center font-semibold transition hover:bg-white/10"
-            >
-              Ver produtos e preços
+              Falar no WhatsApp
             </a>
           </div>
 
-          <ul className="mx-auto mt-8 flex max-w-md flex-col gap-2 text-left text-sm text-marinho-100/90 sm:max-w-none sm:flex-row sm:flex-wrap sm:justify-center sm:gap-x-6 lg:justify-start">
+          <ul className="mx-auto mt-5 flex max-w-sm flex-col gap-1.5 sm:mt-8 sm:gap-2 text-left text-sm text-marinho-100/90 sm:max-w-none sm:flex-row sm:flex-wrap sm:justify-center sm:gap-x-6 lg:justify-start">
             {destaques.map((item) => (
               <li key={item} className="flex items-center gap-2">
                 <IconeCheck className="h-4 w-4 shrink-0 text-dourado-400" />
@@ -87,24 +94,25 @@ function Hero() {
           </ul>
         </div>
 
-        {/* Fotos que trocam sozinhas: só no notebook, para o celular ir direto ao conteúdo */}
+        {/* Fotos que trocam sozinhas. No celular ficam acima do título, mais baixas */}
         <div
-          className="relative hidden lg:block"
+          className="relative order-first mx-auto w-full max-w-sm sm:max-w-md lg:order-none lg:max-w-none"
           onMouseEnter={() => setPausado(true)}
           onMouseLeave={() => setPausado(false)}
+          onFocus={() => setPausado(true)}
+          onBlur={() => setPausado(false)}
         >
           <div className="absolute inset-6 rounded-3xl bg-dourado-500/10 blur-2xl" aria-hidden="true" />
 
-          <div className="relative rounded-3xl bg-white p-6 shadow-2xl xl:p-8">
+          <div className="relative rounded-3xl bg-white p-3 shadow-2xl lg:p-6 xl:p-8">
             {/* Todas as fotos ficam empilhadas; só a atual fica visível (efeito "fade") */}
-            <div className="relative aspect-[4/3] max-h-[52svh] w-full">
-              {slides.map((slide, i) => (
+            <div className="relative h-[23svh] min-h-32 w-full lg:aspect-[4/3] lg:h-auto lg:max-h-[52svh]">
+              {slides.slice(0, Math.max(baixadas, atual + 1)).map((slide, i) => (
                 <img
                   key={slide.foto}
-                  src={slide.foto}
+                  {...fotoResponsiva(slide.foto)}
+                  sizes="(min-width: 1024px) 480px, 340px"
                   alt={slide.nome}
-                  width="800"
-                  height="600"
                   fetchPriority={i === 0 ? 'high' : 'low'}
                   aria-hidden={i !== atual}
                   className={`absolute inset-0 h-full w-full object-contain transition-all duration-1000 ease-in-out ${
@@ -115,11 +123,11 @@ function Hero() {
             </div>
 
             {/* Nome do produto + bolinhas para escolher a foto */}
-            <div className="mt-5 flex items-center justify-between gap-4">
-              <p className="text-lg font-bold text-marinho-900" aria-live="polite">
+            <div className="mt-2 flex items-center justify-between gap-4 lg:mt-5">
+              <p className="text-sm font-bold text-marinho-900 lg:text-lg">
                 {slides[atual].nome}
               </p>
-              <div className="flex">
+              <div className="hidden lg:flex">
                 {slides.map((slide, i) => (
                   <button
                     type="button"
@@ -127,7 +135,7 @@ function Hero() {
                     onClick={() => setAtual(i)}
                     aria-label={`Ver ${slide.nome}`}
                     aria-current={i === atual}
-                    className="p-1.5"
+                    className="flex h-8 min-w-6 items-center justify-center"
                   >
                     <span
                       className={`block h-2 rounded-full transition-all duration-300 ${
